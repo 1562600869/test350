@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打卡挑战平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🔥 打卡挑战</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="challenges">挑战广场</button>
+                <button class="nav-btn" data-view="my">我的挑战</button>
+                <button class="nav-btn" data-view="rankings">排行榜</button>
+            </nav>
+            <div class="user-area">
+                <span id="username-display">未登录</span>
+                <button id="login-btn" class="btn btn-primary">登录</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div id="view-challenges" class="view active">
+            <div class="view-header">
+                <h2>挑战广场</h2>
+                <button id="create-challenge-btn" class="btn btn-primary">+ 创建挑战</button>
+            </div>
+            <div id="challenges-list" class="challenges-grid"></div>
+        </div>
+
+        <div id="view-my" class="view">
+            <div class="view-header">
+                <h2>我的挑战</h2>
+            </div>
+            <div id="my-challenges-list" class="challenges-grid"></div>
+        </div>
+
+        <div id="view-rankings" class="view">
+            <div class="view-header">
+                <h2>排行榜</h2>
+                <div class="rank-tabs">
+                    <button class="rank-tab active" data-sort="total_days">总打卡天数</button>
+                    <button class="rank-tab" data-sort="streak">连击天数</button>
+                    <button class="rank-tab" data-sort="total_likes">获赞数</button>
+                </div>
+            </div>
+            <div id="rankings-list" class="rankings-list"></div>
+        </div>
+
+        <div id="view-challenge-detail" class="view">
+            <div id="challenge-detail"></div>
+        </div>
+    </main>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>登录</h2>
+            <input type="text" id="login-username" placeholder="输入用户名" class="input">
+            <button id="login-submit" class="btn btn-primary">登录</button>
+            <button class="btn modal-close">取消</button>
+        </div>
+    </div>
+
+    <div id="create-challenge-modal" class="modal">
+        <div class="modal-content">
+            <h2>创建挑战</h2>
+            <input type="text" id="challenge-title" placeholder="挑战标题" class="input">
+            <textarea id="challenge-desc" placeholder="挑战描述" class="input textarea"></textarea>
+            <input type="number" id="challenge-days" placeholder="持续天数" class="input" min="1" max="365">
+            <input type="text" id="challenge-requirement" placeholder="每日打卡要求" class="input">
+            <select id="challenge-type" class="input">
+                <option value="public">公开</option>
+                <option value="invite">邀请</option>
+                <option value="private">私密</option>
+            </select>
+            <input type="text" id="challenge-cover" placeholder="封面图URL" class="input">
+            <button id="create-submit" class="btn btn-primary">创建</button>
+            <button class="btn modal-close">取消</button>
+        </div>
+    </div>
+
+    <div id="checkin-modal" class="modal">
+        <div class="modal-content">
+            <h2>今日打卡</h2>
+            <textarea id="checkin-content" placeholder="分享今天的打卡内容..." class="input textarea"></textarea>
+            <input type="text" id="checkin-image" placeholder="图片URL（可选）" class="input">
+            <div class="mood-selector">
+                <span>心情：</span>
+                <span class="mood-stars">
+                    <span class="mood-star" data-mood="1">😢</span>
+                    <span class="mood-star" data-mood="2">😕</span>
+                    <span class="mood-star" data-mood="3">😐</span>
+                    <span class="mood-star" data-mood="4">😊</span>
+                    <span class="mood-star" data-mood="5">😄</span>
+                </span>
+            </div>
+            <input type="hidden" id="checkin-mood" value="3">
+            <button id="checkin-submit" class="btn btn-primary">打卡</button>
+            <button class="btn modal-close">取消</button>
+        </div>
+    </div>
+
+    <div id="medal-modal" class="modal">
+        <div class="modal-content medal-content">
+            <h2>🎉 恭喜完成挑战！</h2>
+            <div id="medal-svg"></div>
+            <p id="medal-text"></p>
+            <button id="share-medal" class="btn btn-primary">分享成就</button>
+            <button class="btn modal-close">关闭</button>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

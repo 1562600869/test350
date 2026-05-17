@@ -1,0 +1,42 @@
+{
+  "challenges": {
+    "c_1778992715430": {
+      "title": "30天早起挑战",
+      "description": "每天早上7点前起床打卡",
+      "duration_days": 30,
+      "daily_requirement": "早起并分享早餐照片",
+      "participation_type": "public",
+      "cover": "",
+      "creator_id": "u_1778992618647",
+      "created_at": "2026-05-17T12:38:35.430702"
+    }
+  },
+  "users": {
+    "u_1778992618647": {
+      "username": "测试用户",
+      "avatar": "",
+      "challenges": {
+        "c_1778992715430": {
+          "joined_at": "2026-05-17T12:40:40.707626",
+          "streak": 1,
+          "last_checkin_date": "2026-05-17",
+          "status": "active"
+        }
+      },
+      "created_at": "2026-05-17T12:36:58.647462"
+    }
+  },
+  "checkins": {
+    "ci_1778992858527": {
+      "challenge_id": "c_1778992715430",
+      "user_id": "u_1778992618647",
+      "date": "2026-05-17",
+      "content": "今天早起了，感觉很棒！",
+      "image_url": "",
+      "mood": 5,
+      "created_at": "2026-05-17T12:40:58.527005"
+    }
+  },
+  "comments": {},
+  "likes": {}
+}
